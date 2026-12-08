@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANSUR TEST</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#f5f6fa}
+.top{background:#6a11cb;color:#fff;padding:18px;text-align:center}
+.top h1{margin:0;font-size:28px}
+.wrap{max-width:500px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card button{background:#6a11cb;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:bold}
+#quiz{background:#fff;border-radius:16px;padding:18px;display:none}
+#quiz button{width:100%;padding:13px;margin-top:9px;border:none;border-radius:11px;background:#f1f1f1;font-size:16px;font-weight:bold}
+#quiz button.correct{background:#22c55e;color:#fff}
+#quiz button.wrong{background:#ef4444;color:#fff}
+.back{background:#eee;border:none;padding:10px 14px;border-radius:10px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="top"><h1>MANSUR TEST</h1><p>Өзіңді сына, біліміңді көрсет!</p></div>
+<div class="wrap" id="home"><h2>📚 Пәндер</h2><div id="list"></div></div>
+<div class="wrap"><div id="quiz"></div></div>
+<script>
+const tests=[
+{id:"kaz",title:"Қазақ тілі",desc:"2 сұрақ • Оңай",qs:[{q:"Қазақ тілінде неше әріп бар?",a:["32","42","33","29"],c:1},{q:"Зат есім дегеніміз не?",a:["Заттың атын білдіреді","Заттың қимылын білдіреді","Заттың сынын білдіреді","Санды білдіреді"],c:0}]},
+{id:"math",title:"Математика",desc:"2 сұрақ • Орташа",qs:[{q:"2 + 2 x 2 = ?",a:["6","8","4","10"],c:0},{q:"10 x 10 = ?",a:["100","20","1000","10"],c:0}]},
+{id:"hist",title:"Тарих",desc:"2 сұрақ • Оңай",qs:[{q:"Қазақстанның астанасы?",a:["Алматы","Астана","Шымкент","Семей"],c:1},{q:"Ұлы Жібек жолы не үшін керек болды?",a:["Соғыс үшін","Сауда үшін","Ойын үшін","Демалу үшін"],c:1}]},
+{id:"eng",title:"Ағылшын тілі",desc:"2 сұрақ • Оңай",qs:[{q:"Apple дегеніміз не?",a:["Алма","Алмұрт","Банан","Өрік"],c:0},{q:"Cat дегеніміз не?",a:["Ит","Мысық","Құс","Балық"],c:1}]},
+];
+let cur=null,qi=0,score=0;
+function render(){document.getElementById("list").innerHTML=tests.map(t=>`<div class="card"><div><b>${t.title}</b><br><span>${t.desc}</span></div><button onclick="openTest('${t.id}')">Бастау</button></div>`).join("");}
+function openTest(id){cur=tests.find(t=>t.id===id);qi=0;score=0;document.getElementById("home").style.display="none";document.getElementById("quiz").style.display="block";showQ();}
+function showQ(){
+if(qi>=cur.qs.length){document.getElementById("quiz").innerHTML=`<button class="back" onclick="back()">← Артқа</button><h2>Нәтиже: ${score} / ${cur.qs.length} 🎉</h2><p>${score==cur.qs.length?"Керемет! Сен мықтысың!":"Жақсы! Тағы байқап көр!"}</p><button onclick="openTest('${cur.id}')" style="background:#6a11cb;color:#fff">Тағы ойнау</button>`;return;}
+let q=cur.qs[qi];document.getElementById("quiz").innerHTML=`<button class="back" onclick="back()">← Артқа</button><p>${cur.title} • ${qi+1} / ${cur.qs.length}</p><h2>${q.q}</h2>`+q.a.map((t,idx)=>`<button onclick="check(${idx},this)">${t}</button>`).join("");}
+function check(idx,btn){let q=cur.qs[qi];let btns=document.querySelectorAll("#quiz button:not(.back)");btns.forEach(b=>b.disabled=true);if(idx===q.c){btn.classList.add("correct");score++;}else{btn.classList.add("wrong");btns[idx].classList.add("correct");}setTimeout(()=>{qi++;showQ();},800);}
+function back(){document.getElementById("home").style.display="block";document.getElementById("quiz").style.display="none";}
+render();
+</script>
+</body>
+</html>
