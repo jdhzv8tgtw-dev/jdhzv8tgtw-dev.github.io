@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANSUR TEST</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:linear-gradient(135deg,#6a11cb,#2575fc);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center}
+h1{margin:5px 0;font-size:30px;color:#6a11cb}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#6a11cb;color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
+.opt{background:#f1f1f1;color:#222}
+.opt.correct{background:#22c55e;color:#fff}
+.opt.wrong{background:#ef4444;color:#fff}
+#progress{font-size:13px;color:#888}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>MANSUR TEST</h1>
+<p id="subtitle">Өзіңді сынап көр!</p>
+<div id="progress"></div>
+<div id="box"><p>Бұл - Mansur-дың жеке тесті.<br>5 сұрақтан тұрады.</p><button onclick="start()">Бастау 🚀</button></div>
+</div>
+<script>
+const questions=[
+{q:"Қазақстанның астанасы қай қала?",a:["Алматы","Астана","Шымкент","Семей"],c:1},
+{q:"2 + 2 x 2 = ?",a:["6","8","4","10"],c:0},
+{q:"Ең үлкен мұхит қайсы?",a:["Атлант","Үнді","Тынық","Солтүстік Мұзды"],c:2},
+{q:"Қазақ тілінде неше әріп бар?",a:["32","42","33","29"],c:1},
+{q:"Судың формуласы?",a:["CO2","O2","H2O","NaCl"],c:2},
+];
+let i=0,score=0;
+function start(){i=0;score=0;show();}
+function show(){
+if(i>=questions.length){
+document.getElementById("progress").innerText="";
+document.getElementById("subtitle").innerText="Нәтиже";
+document.getElementById("box").innerHTML=`<div style="font-size:22px;font-weight:bold">${score} / ${questions.length} дұрыс! 🎉</div><p>${score>=4?"Жарайсың! Сен мықтысың!":"Жақсы! Тағы бір рет байқап көр!"}</p><button onclick="start()">Тағы ойнау</button>`;
+return;}
+let q=questions[i];
+document.getElementById("progress").innerText=(i+1)+" / "+questions.length+" сұрақ";
+document.getElementById("subtitle").innerText="Сұрақ "+(i+1);
+document.getElementById("box").innerHTML=`<h2 style="font-size:20px">${q.q}</h2>`+q.a.map((t,idx)=>`<button class="opt" onclick="check(${idx},this)">${t}</button>`).join("");
+}
+function check(idx,btn){
+let q=questions[i];
+let btns=document.querySelectorAll(".opt");
+btns.forEach(b=>b.disabled=true);
+if(idx===q.c){btn.classList.add("correct");score++;}
+else{btn.classList.add("wrong");btns[q.c].classList.add("correct");}
+setTimeout(()=>{i++;show();},800);
+}
+</script>
+</body>
+</html>
