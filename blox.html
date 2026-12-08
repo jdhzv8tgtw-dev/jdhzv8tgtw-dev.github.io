@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mansur Blox</title>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#e8e8e8}header{background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}header b{font-size:24px}.logo{width:32px;height:32px;background:#000;display:inline-block;transform:rotate(45deg)}.wrap{max-width:520px;margin:auto;padding:12px}.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.ava{width:100px;height:100px;background:#ffcc00;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:60px;margin:auto;border:4px solid #000}.skins{display:flex;gap:8px;justify-content:center;margin-top:10px}.skins button{border:2px solid #ddd;padding:10px;border-radius:12px;background:#fff;font-size:22px}.skins button.on{border-color:#000;background:#ffcc00}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game{background:#fff;border-radius:16px;padding:12px;text-align:center}.game img{width:100%;border-radius:12px;height:100px;object-fit:cover}.game button{background:#000;color:#fff;border:none;padding:10px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px}#game{background:#fff;border-radius:16px;padding:18px;display:none;text-align:center}#game button{padding:12px 18px;border:none;border-radius:10px;background:#000;color:#fff;font-weight:bold;margin:6px}</style>
+</head><body>
+<header><div><span class="logo"></span> <b>MANSUR BLOX</b></div><div>🪙 <b id="coin">1000</b> M-Coin</div></header>
+<div class="wrap" id="home">
+<div class="card"><h2 style="text-align:center;margin:0">Сенің скинің 🧍</h2><div class="ava" id="ava">🥷</div><p style="text-align:center">Скинді таңда:</p><div class="skins"><button onclick="skin('🥷',this)" class="on">🥷 Ниндзя</button><button onclick="skin('🦸',this)">🦸 Супер</button><button onclick="skin('🤖',this)">🤖 Робот</button><button onclick="skin('👽',this)">👽 Пришелец</button><button onclick="skin('🐲',this)">🐲 Айдаһар</button></div><p style="text-align:center">Атың: <b>Мансұр_PRO</b> • Деңгей: <b>15</b></p></div>
+<div class="card"><h2>🎮 Ойындар</h2><div class="grid">
+<div class="game"><div style="background:#ff5a5a;height:100px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px">🏃</div><b>Obby Паркур</b><br><small>👥 12K ойнап жатыр</small><button onclick="play('Obby Паркур')">Ойнаy ▶</button></div>
+<div class="game"><div style="background:#5aaaff;height:100px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px">🏭</div><b>Tycoon Зауыт</b><br><small>👥 8K ойнап жатыр</small><button onclick="play('Tycoon Зауыт')">Ойнаy ▶</button></div>
+<div class="game"><div style="background:#5ac85a;height:100px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px">🏎️</div><b>Жарыс</b><br><small>👥 20K ойнап жатыр</small><button onclick="play('Жарыс')">Ойнаy ▶</button></div>
+<div class="game"><div style="background:#ffcc00;height:100px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px">🧟</div><b>Зомбиден қаш!</b><br><small>👥 5K ойнап жатыр</small><button onclick="play('Зомбиден қаш!')">Ойнаy ▶</button></div>
+</div></div>
+<div class="card"><b>🔥 Достарың</b><p>🥷 Адиль - онлайн 🟢<br>🦸 Нұрлан - онлайн 🟢<br>🤖 Али - офлайн ⚫</p></div>
+</div>
+<div class="wrap"><div id="game"></div></div>
+<script>
+let coin=1000;
+function skin(e,btn){document.getElementById('ava').innerText=e;document.querySelectorAll('.skins button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function play(name){document.getElementById('home').style.display='none';document.getElementById('game').style.display='block';let score=0;document.getElementById('game').innerHTML=`<h2>${name}</h2><p>Сенің скинің: <span style="font-size:40px">${document.getElementById('ava').innerText}</span></p><p id="sc">Ұпай: 0</p><button onclick="add()">🏃 Секір!</button><button onclick="add2()">⭐ Бонус ал!</button><br><button onclick="back()" style="background:#eee;color:#000">← Артқа</button>`}
+function add(){let el=document.getElementById('sc');let v=parseInt(el.innerText.split(':')[1])+10;el.innerText='Ұпай: '+v;coin+=10;document.getElementById('coin').innerText=coin;if(v>=100){alert('ЖЕҢДІҢ! 🏆 +100 M-Coin');back()}}
+function add2(){coin+=50;document.getElementById('coin').innerText=coin;alert('+50 M-Coin алдың!')}
+function back(){document.getElementById('home').style.display='block';document.getElementById('game').style.display='none'}
+</script></body></html>
