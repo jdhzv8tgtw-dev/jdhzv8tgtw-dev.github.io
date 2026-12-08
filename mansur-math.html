@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mansur Math</title>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#1a0f2e;color:#fff}.wrap{max-width:480px;margin:auto;padding:16px}.card{background:#2a1a4a;border-radius:18px;padding:16px;margin:12px 0}.btn{border:none;padding:14px;width:100%;border-radius:14px;font-weight:900;font-size:16px}.yellow{background:#ffcc00}.opt{background:#3a2a66;color:#fff;padding:14px;border-radius:14px;margin:8px 0;width:100%;border:none;font-size:16px;text-align:left}input{width:100%;padding:14px;border-radius:14px;border:none;margin:8px 0}.top{display:flex;justify-content:space-between;align-items:center}.xp{background:#ffcc00;color:#000;padding:6px 12px;border-radius:20px;font-weight:900}.leader{display:flex;gap:10px;align-items:center;padding:10px;background:#2a1a4a;border-radius:14px;margin:8px 0}.nav{display:flex;gap:8px}.nav button{flex:1;padding:12px;border-radius:12px;border:none;background:#2a1a4a;color:#fff}</style>
+</head><body><div class="wrap">
+<div class="top"><div style="font-size:24px;font-weight:900">🧠 Mansur Math</div><div class="xp" id="xpTop">0 XP</div></div>
+<p style="color:#aaa;font-size:13px">ӨЗІҢНІҢ ОЙЫНЫҢ - Zerdeli емес, Mansur-дікі • ДЕМО</p>
+
+<div id="loginBox" class="card"><h2>Кім болып кіресің?</h2><p style="color:#aaa">Әр адам өз атымен кіре алады</p><input id="myName" placeholder="Атыңды жаз: Мысалы Мансұр"><input id="myClass" placeholder="Сыныбың: Мысалы 5 сынып"><button class="btn yellow" onclick="login()">Кіру 🚀</button><p style="font-size:12px;color:#aaa">Адамдар: Кәусар, Тәуекел, Айзере, Хан, Мама - бәрі өз атымен кіре алады</p></div>
+
+<div id="mainBox" style="display:none">
+<div class="card"><div style="display:flex;justify-content:space-between"><div><b id="hello">Сәлем!</b><br><small style="color:#aaa">Бүгінгі челлендж дайын</small></div><div style="font-size:32px">🏆</div></div><button class="btn yellow" style="margin-top:12px" onclick="startChallenge()">Челленджға қосылу ▶️</button></div>
+
+<div id="quizBox" class="card" style="display:none"><div style="display:flex;justify-content:space-between"><b>Сұрақ <span id="qNum">1</span>/5</b><b id="timer">00:30</b></div><h2 id="qText">2 + 3 = ?</h2><div id="opts"></div></div>
+
+<div id="resultBox" class="card" style="display:none;text-align:center"><div style="font-size:48px">🏆</div><h2>Бүгінгі челлендж аяқталды</h2><p>Керемет! Ертең көріскенше</p><div style="display:flex;gap:8px"><div style="flex:1;background:#3a2a66;padding:12px;border-radius:12px"><b id="resXp">+0 XP</b><br><small>Жинаған ұпайлар</small></div><div style="flex:1;background:#3a2a66;padding:12px;border-radius:12px"><b id="resPct">0%</b><br><small>Дұрыс жауаптар</small></div><div style="flex:1;background:#3a2a66;padding:12px;border-radius:12px"><b id="resTime">00:00</b><br><small>Жұмсалған уақыт</small></div></div><button class="btn yellow" style="margin-top:12px" onclick="showLeaders()">Көшбасшылар бетіне өту</button></div>
+
+<div class="card" id="leaderBox"><h3>🏆 Көшбасшылар тақтасы</h3><div style="display:flex;gap:6px;margin-bottom:10px"><button class="btn" style="background:#ffcc00;color:#000;padding:8px" onclick="filterLeaders('all')">Барлығы</button><button class="btn" style="background:#3a2a66;padding:8px" onclick="filterLeaders('my')">Менің сыныбым</button></div><div id="leaders"></div></div>
+
+<div class="nav"><button onclick="showLeaders()">🏆 Көшбасшылар</button><button onclick="startChallenge()">🎮 Челлендж</button><button onclick="alert('Топтар - жақында!')">👥 Топтар</button></div>
+</div>
+</div>
+<script>
+let name='', cls='', xp=0, leaders=JSON.parse(localStorage.getItem('mm_leaders')||'[{"name":"Кәусар","cls":"5 сынып","xp":136},{"name":"Тәуекел","cls":"5 сынып","xp":120},{"name":"Айзере","cls":"5 сынып","xp":98},{"name":"Хан","cls":"4 сынып","xp":86},{"name":"Мама","cls":"Мұғалім","xp":150}]');
+let qs=[{q:'7 + 8 = ?',a:['13','15','16','14'],c:1},{q:'9 x 6 = ?',a:['52','54','56','48'],c:1},{q:'100 - 37 = ?',a:['63','67','73','53'],c:0},{q:'12 : 3 = ?',a:['3','4','6','12'],c:1},{q:'5 x 5 + 5 = ?',a:['25','30','35','20'],c:1}];
+let qi=0, correct=0, startTime=0, timerInt=null, timeLeft=30;
+function login(){name=document.getElementById('myName').value.trim();cls=document.getElementById('myClass').value.trim()||'5 сынып';if(!name){alert('Атыңды жаз!');return}document.getElementById('loginBox').style.display='none';document.getElementById('mainBox').style.display='block';document.getElementById('hello').innerText='Сәлем, '+name+'!';renderLeaders();let me=leaders.find(l=>l.name==name);if(me) xp=me.xp;document.getElementById('xpTop').innerText=xp+' XP';}
+function startChallenge(){qi=0;correct=0;startTime=Date.now();document.getElementById('resultBox').style.display='none';document.getElementById('quizBox').style.display='block';showQ();}
+function showQ(){timeLeft=30;clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText='00:'+(timeLeft<10?'0'+timeLeft:timeLeft);if(timeLeft<=0){nextQ()}},1000);let cur=qs[qi];document.getElementById('qNum').innerText=qi+1;document.getElementById('qText').innerText=cur.q;document.getElementById('opts').innerHTML=cur.a.map((o,i)=>`<button class="opt" onclick="answer(${i})">${o}</button>`).join('');}
+function answer(i){if(i==qs[qi].c){correct++;xp+=20}nextQ();}
+function nextQ(){clearInterval(timerInt);qi++;if(qi<qs.length)showQ();else finish();}
+function finish(){document.getElementById('quizBox').style.display='none';document.getElementById('resultBox').style.display='block';let spent=Math.round((Date.now()-startTime)/1000);let pct=Math.round(correct/5*100);document.getElementById('resXp').innerText='+'+(correct*20)+' XP';document.getElementById('resPct').innerText=pct+'%';document.getElementById('resTime').innerText='00:'+(spent<10?'0'+spent:spent);document.getElementById('xpTop').innerText=xp+' XP';let me=leaders.find(l=>l.name==name);if(me)me.xp=xp;else leaders.push({name:name,cls:cls,xp:xp});localStorage.setItem('mm_leaders',JSON.stringify(leaders));renderLeaders();}
+function renderLeaders(){let sorted=[...leaders].sort((a,b)=>b.xp-a.xp);document.getElementById('leaders').innerHTML=sorted.map((l,i)=>`<div class="leader"><b>#${i+1}</b><div style="flex:1"><b>${l.name}</b><br><small style="color:#aaa">${l.cls}</small></div><b>${l.xp} XP</b></div>`).join('');}
+function filterLeaders(t){if(t=='my'){let sorted=leaders.filter(l=>l.cls==cls).sort((a,b)=>b.xp-a.xp);document.getElementById('leaders').innerHTML=sorted.map((l,i)=>`<div class="leader"><b>#${i+1}</b><div style="flex:1"><b>${l.name}</b><br><small>${l.cls}</small></div><b>${l.xp} XP</b></div>`).join('')||'Сыныбыңда әлі ешкім жоқ'}else renderLeaders();}
+function showLeaders(){document.getElementById('leaderBox').scrollIntoView({behavior:'smooth'})}
+renderLeaders();
+</script></body></html>
