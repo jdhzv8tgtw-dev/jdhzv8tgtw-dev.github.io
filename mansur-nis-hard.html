@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mansur Test - HARD</title>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f0f2f5}.top{background:#7a0000;color:#fff;padding:16px}.wrap{max-width:620px;margin:auto;padding:12px}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}.btn{border:none;padding:13px;width:100%;border-radius:12px;font-weight:900}.blue{background:#7a0000;color:#fff}.yellow{background:#ffcc00}.opt{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:2px solid #eee;border-radius:12px;background:#fff}.opt.sel{border-color:#7a0000;background:#ffe8e8}input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0}.bar{height:10px;background:#eee;border-radius:10px;overflow:hidden}.fill{height:100%;background:#7a0000}</style>
+</head><body>
+<div class="top"><div style="display:flex;justify-content:space-between"><div style="font-size:22px;font-weight:900">🧠 MANSUR TEST • HARD</div><div style="background:#ffcc00;color:#000;padding:5px 10px;border-radius:20px;font-weight:900" id="timer">25:00</div></div><div style="font-size:12px;opacity:.8">НИШ ДЕҢГЕЙІ • ҚИЫН СҰРАҚТАР • ӨЗІМІЗДІҢ СҰРАҚТАР • РЕСМИ НИШ ЕМЕС</div></div>
+<div class="wrap">
+<div class="card" id="startBox"><h2>ҚИЫН нұсқа - НИШ деңгейі</h2><p style="color:#666;font-size:14px">Оңай сұрақ жоқ! Бәрі ойлауға арналған.<br>20 сұрақ • 25 минут • Әр дұрыс жауап 10 балл</p><input id="name" placeholder="Атың: Мансұр"><button class="btn blue" onclick="start()">Бастау ▶️</button></div>
+<div id="testBox" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between"><b id="qInfo"></b><b id="qScore"></b></div><div class="bar" style="margin:10px 0"><div class="fill" id="prog" style="width:5%"></div></div><h3 id="qText"></h3><div id="opts"></div><div style="display:flex;gap:8px"><button class="btn" style="background:#eee" onclick="prev()">◀ Артқа</button><button class="btn blue" onclick="next()">Алға ▶</button></div></div><button class="btn yellow" onclick="finish()">✅ Аяқтау</button></div>
+<div id="resBox" class="card" style="display:none;text-align:center"><div style="font-size:50px">🏆</div><h2 id="resTitle"></h2><h1 id="total"></h1><p id="resMsg"></p><div id="bySec" style="text-align:left"></div><button class="btn blue" onclick="location.reload()">Қайта 🔄</button></div>
+</div>
+<script>
+let Q=[
+{sec:'Математика',q:'Егер x + 1/x = 5 болса, x² + 1/x² = ?',o:['23','25','27','21'],c:0},
+{sec:'Математика',q:'Үш таңбалы санның цифрларының қосындысы 18. Егер цифрларын кері жазса 99-ға артады. Бастапқы санның жүздігі мен бірлігінің айырмасы?',o:['1','2','3','9'],c:0},
+{sec:'Математика',q:'Екі санның қосындысы 48, ал көбейтіндісі 527. Үлкен санды тап.',o:['31','29','17','37'],c:0},
+{sec:'Математика',q:'Пойыз 72 км/сағ жылдамдықпен 30 секундта көпірден өтті. Көпір ұзындығы 400 м болса, пойыз ұзындығы?',o:['200 м','600 м','100 м','300 м'],c:0},
+{sec:'Математика',q:'1 + 2 + 3 + ... + 100 = ?',o:['5000','5050','4950','5500'],c:1},
+{sec:'Математика',q:'Дүкенде тауар 20%-ға қымбаттап, сосын 20%-ға арзандады. Бастапқы бағамен салыстырғанда?',o:['Өзгермеді','4%-ға арзандады','4%-ға қымбаттады','20%-ға арзандады'],c:1},
+{sec:'Логика',q:'А, В, С - үш дос. А: "В өтірікші". В: "С өтірікші". С: "А мен В өтірікші". Кім шындық айтады? (Тек біреуі шын айтады)',o:['А','В','С','Ешкім'],c:1},
+{sec:'Логика',q:'Қорапта 5 қызыл, 4 көк, 3 жасыл шар бар. Қараңғыда кем дегенде 2 бір түсті шар алу үшін неше шар алу керек?',o:['3','4','5','6'],c:1},
+{sec:'Логика',q:'Сандар тізбегі: 1, 1, 2, 3, 5, 8, 13... Келесі екі сан?',o:['18, 25','21, 34','20, 31','19, 30'],c:1},
+{sec:'Логика',q:'Әкесі 36 жаста, ұлы 12 жаста. Қашан әкесі ұлынан 2 есе үлкен болады?',o:['6 жылдан соң','12 жылдан соң','8 жылдан соң','10 жылдан соң'],c:1},
+{sec:'Логика',q:'3 мысық 3 тышқанды 3 минутта ұстайды. 100 мысық 100 тышқанды қанша минутта?',o:['100','3','33','1'],c:1},
+{sec:'Жаратылыстану',q:'Егер Жерде ауа болмаса, аспан қандай түсті болар еді?',o:['Көк','Қара','Ақ','Жасыл'],c:1},
+{sec:'Жаратылыстану',q:'Су 100°C-та қайнайды. Тауда (биіктікте) қайнау температурасы?',o:['Сол 100°C','100-ден жоғары','100-ден төмен','0°C'],c:2},
+{sec:'Жаратылыстану',q:'Адам ағзасында қай мүше қанды тазартады?',o:['Жүрек','Бауыр','Бүйрек','Өкпе'],c:2},
+{sec:'Қазақ тілі',q:'"Жүйрік" сөзіне ең жақын мағына?',o:['Баяу','Жылдам','Күшті','Ақылды'],c:1},
+{sec:'Қазақ тілі',q:'Қай сөйлемде тұрақты тіркес бар? "Ол ..."',o:['Кітап оқыды','Қолынан іс келді','Мектепке барды','Су ішті'],c:1},
+{sec:'Орыс тілі',q:'В каком слове ударение падает на второй слог?',o:['Звонит','Торты','Свекла','Каталог'],c:0},
+{sec:'Орыс тілі',q:'Найди лишнее по смыслу: стол, стул, диван, ложка',o:['Стол','Стул','Диван','Ложка'],c:3},
+{sec:'Ағылшын',q:'Choose correct: "If it rains, we ___ at home."',o:['will stay','stays','stayed','stay'],c:0},
+{sec:'Ағылшын',q:'What is the opposite of "ancient"?',o:['Old','Modern','Big','Small'],c:1},
+];
+let idx=0, ans=Array(Q.length).fill(-1), time=25*60, timerInt=null;
+function start(){if(!document.getElementById('name').value.trim()){alert('Атыңды жаз!');return}document.getElementById('startBox').style.display='none';document.getElementById('testBox').style.display='block';showQ();timerInt=setInterval(()=>{time--;let m=Math.floor(time/60),s=time%60;document.getElementById('timer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);if(time<=0)finish();},1000);}
+function showQ(){let cur=Q[idx];document.getElementById('qInfo').innerText=cur.sec+' • '+(idx+1)+'/'+Q.length;document.getElementById('qText').innerText=cur.q;document.getElementById('prog').style.width=((idx+1)/Q.length*100)+'%';document.getElementById('opts').innerHTML=cur.o.map((o,i)=>`<button class="opt ${ans[idx]==i?'sel':''}" onclick="pick(${i})">${'ABCD'[i]}. ${o}</button>`).join('');}
+function pick(i){ans[idx]=i;showQ();}
+function prev(){if(idx>0){idx--;showQ();}}
+function next(){if(idx<Q.length-1){idx++;showQ();}}
+function finish(){clearInterval(timerInt);let by={};Q.forEach((q,i)=>{if(!by[q.sec])by[q.sec]={t:0,c:0};by[q.sec].t++;if(ans[i]==q.c)by[q.sec].c++;});let total=0;Object.values(by).forEach(v=>total+=v.c*10);document.getElementById('testBox').style.display='none';document.getElementById('resBox').style.display='block';document.getElementById('total').innerText=total+' / 200 балл';document.getElementById('resTitle').innerText=document.getElementById('name').value+', нәтижең!';document.getElementById('resMsg').innerText=total>=150?'🔥 НИШ деңгейі! Сен мықтысың!':total>=100?'👍 Жақсы, бірақ әлі дайындалу керек':'💪 Қиын болды, иә? Қайталап көр!';document.getElementById('bySec').innerHTML=Object.keys(by).map(s=>`<div style="padding:8px 0;border-bottom:1px solid #eee"><b>${s}</b>: ${by[s].c}/${by[s].t} дұрыс</div>`).join('');}
+</script></body></html>
